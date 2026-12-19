@@ -1,4 +1,4 @@
-# dsh-plugin-pomodoro
+# dsh-plugin-pomodoro-dock
 
 番茄钟（Pomodoro）—— [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) 的 Client 插件：把专注 / 休息倒计时挂在对话输入框上方的 dock 里，不用切窗口或开外部计时器。
 
@@ -26,15 +26,23 @@
 
 本插件是 DSH profile bundle（`package.json` + `cordis.patch.yml` + `src/` + 构建好的 `lib/`）。
 
-**方式一：本地 link（开发用）**
+**方式一：npm（发布后）**
 
-1. 把本仓库克隆到本地，例如 `D:\plugins\dsh-plugin-pomodoro`
+```bash
+npm install dsh-plugin-pomodoro-dock
+```
+
+再把 `"dsh-plugin-pomodoro-dock"` 加入 DSH profile 的 `dsh.profile.bundles`。
+
+**方式二：本地 link（开发用）**
+
+1. 把本仓库克隆到本地，例如 `D:\plugins\dsh-plugin-pomodoro-dock`
 2. 编辑你的 DSH profile 的 `package.json`（在 `<DSH_HOME>/profiles/<profile>/` 下）：
-   - `dependencies` 加入 `"dsh-plugin-pomodoro": "link:<仓库目录的绝对路径>"`
-   - `dsh.profile.bundles` 加入 `"dsh-plugin-pomodoro"`
+   - `dependencies` 加入 `"dsh-plugin-pomodoro-dock": "link:<仓库目录的绝对路径>"`
+   - `dsh.profile.bundles` 加入 `"dsh-plugin-pomodoro-dock"`
 3. 重启 DSH（或让 profile 重新加载），输入框上方出现番茄钟 dock 即安装成功。
 
-**方式二：插件管理**
+**方式三：插件管理**
 
 在 DSH / DS Bot 的插件管理中安装本仓库（`plugin_manager` 的 `install_bundle`，目标为本仓库或打包产物）。DSH 版本不满足要求时会给出可读的失败原因。
 

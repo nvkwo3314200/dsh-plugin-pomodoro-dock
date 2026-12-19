@@ -3,4 +3,4 @@
 # Client 侧会把 ./client 导出挂成浏览器半。
 - insert:
     - id: dsh-plugin-pomodoro
-      name: dsh-plugin-pomodoro
+      name: dsh-plugin-pomodoro-dock

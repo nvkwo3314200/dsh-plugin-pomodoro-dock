@@ -8,7 +8,7 @@ import { createEngine } from './engine.js'
 import { createChime } from './audio.js'
 import { createDock } from './ui.js'
 
-export const name = 'dsh-plugin-pomodoro'
+export const name = 'dsh-plugin-pomodoro-dock'
 
 /** slots：注册界面；timer：ctx.interval 的硬依赖。 */
 export const inject = ['slots', 'timer']

@@ -30,12 +30,12 @@ function loadBundle() {
 test('bundle: 注册 id 与包名一致，外部依赖全部来自模块表', { skip: !existsSync(BUNDLE) && '未构建 lib/client.js' }, () => {
   const registrations = loadBundle()
   assert.equal(registrations.length, 1)
-  assert.equal(registrations[0].id, 'dsh-plugin-pomodoro')
+  assert.equal(registrations[0].id, 'dsh-plugin-pomodoro-dock')
   const exports = registrations[0].factory(spec => {
     if (Object.hasOwn(stubs, spec)) return stubs[spec]
     throw new Error(`模块表未命中 ${spec}`)
   })
-  assert.equal(exports.name, 'dsh-plugin-pomodoro')
+  assert.equal(exports.name, 'dsh-plugin-pomodoro-dock')
   assert.deepEqual(exports.inject, ['slots', 'timer'])
   assert.equal(typeof exports.apply, 'function')
 })
