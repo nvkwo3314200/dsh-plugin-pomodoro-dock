@@ -66,7 +66,7 @@ npm install dsh-plugin-pomodoro-dock
 | `longBreakEnabled` | 是否启用长休息 | `true` | 布尔 |
 | `soundEnabled` | 是否播放提示音 | `true` | 布尔 |
 
-提示音为固定的 2 秒三音系统提示音（WebAudio 本地合成），不开自定义。
+提示音为固定的 2 秒两声「叮咚」钟声（WebAudio 本地合成），不开自定义。
 
 ## 开发
 
@@ -102,7 +102,7 @@ npm run build # 重新构建 lib/client.js（esbuild → closure-factory 外壳�
 - **不联网**：没有 `fetch` / `XMLHttpRequest` / `WebSocket` 调用，也不加载任何外部脚本、图片或字体
 - **不存储**：不使用 `localStorage` / `sessionStorage` / `indexedDB`，不写 Cookie
 - **无动态执行**：不使用 `eval` / `new Function` / `dangerouslySetInnerHTML`
-- **提示音**：2 秒系统提示音由 WebAudio 本地合成，不下载音频文件、不读本地文件、不联网
+- **提示音**：2 秒「叮咚」系统提示音由 WebAudio 本地合成，不下载音频文件、不读本地文件、不联网
 - **安装期无脚本**：没有 `preinstall` / `install` / `postinstall` / `prepare`；`prepublishOnly` 只在维护者发布时运行
 - **零运行时依赖**：`peerDependencies` 仅要求宿主提供 `react`、`@deepseek-ai/cordis`、`@deepseek-ai/dsh-client-ui-primitives`；`esbuild` 仅为开发依赖
 - **依赖说明**：`npm audit` 可能报告经由 `@deepseek-ai/dsh-client-ui-primitives` 传递的 `katex` 低危告警（GHSA-238p-pmpm-9mq7）。该告警来自宿主提供的组件库（本插件只用其中的 `Toast`，不涉及 katex 渲染），且不随本包分发；待宿主/上游升级即可
