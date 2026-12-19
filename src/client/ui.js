@@ -121,7 +121,11 @@ function SettingsPanel({ draft, setDraft, errors, saved, onSave, onClose }) {
   saved ? h('span', { style: { color: '#3f9d7c' } }, t('saved')) : null,
   errors.length > 0
     ? h('span', { style: { color: '#e05d4b' } }, errors.join('；'))
-    : null)
+    : null,
+  // FR-9 第 8 节：刷新会重置计时，只在设置面板里提示，不在 dock 常驻区提示（TC-33）。
+  h('div', {
+    style: { flexBasis: '100%', fontSize: '11px', lineHeight: '16px', opacity: 0.55 },
+  }, t('refreshNote')))
 }
 
 export function createDock(engine) {
@@ -218,23 +222,8 @@ export function createDock(engine) {
       ? h(Toast, { key: view.toast.seq, text: view.toast.text, onDone: () => engine.dismissToast() })
       : null
 
-    // FR-9 第 8 节：刷新会重置计时，需在界面明确告知（TC-33）。
-    const refreshNote = h('div', {
-      style: {
-        padding: '0 12px 2px',
-        fontSize: '11px',
-        lineHeight: '16px',
-        opacity: 0.55,
-        whiteSpace: 'nowrap',
-        overflow: 'hidden',
-        textOverflow: 'ellipsis',
-      },
-      title: t('refreshNote'),
-    }, t('refreshNote'))
-
     return h('div', { style: { display: 'block', width: '100%', minWidth: 0 } },
       row,
-      refreshNote,
       confirmBar,
       settings,
       toast)

@@ -1,5 +1,5 @@
 /**
- * TC-33 回归护栏：locale 定义了 refreshNote 还不够，dock 组件必须有渲染点。
+ * TC-33 回归护栏：refreshNote 只在设置面板里渲染，dock 常驻区不再显示。
  * 单测无 DOM 环境，这里退回源码契约检查；真实渲染由真机用例覆盖。
  */
 
@@ -10,7 +10,13 @@ import { readFileSync } from 'node:fs'
 const UI = readFileSync(new URL('../src/client/ui.js', import.meta.url), 'utf8')
 const LOCALE = readFileSync(new URL('../src/client/locale.js', import.meta.url), 'utf8')
 
-test('ui: dock 渲染「刷新会重置计时」说明（TC-33）', () => {
+test('ui: 「刷新会重置计时」只在设置面板里显示（TC-33）', () => {
   assert.match(LOCALE, /refreshNote:\s*'刷新页面会重置计时'/)
-  assert.match(UI, /t\('refreshNote'\)/)
+  const panelStart = UI.indexOf('function SettingsPanel')
+  const dockStart = UI.indexOf('export function createDock')
+  assert.ok(panelStart >= 0 && dockStart > panelStart, '应能找到设置面板与 dock 组件')
+  const panelBody = UI.slice(panelStart, dockStart)
+  const dockBody = UI.slice(dockStart)
+  assert.match(panelBody, /t\('refreshNote'\)/, '设置面板应渲染刷新提示')
+  assert.doesNotMatch(dockBody, /refreshNote/, 'dock 常驻区不应再渲染刷新提示')
 })
