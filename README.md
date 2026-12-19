@@ -1,6 +1,13 @@
 # dsh-plugin-pomodoro-dock
 
+[![npm version](https://img.shields.io/npm/v/dsh-plugin-pomodoro-dock.svg)](https://www.npmjs.com/package/dsh-plugin-pomodoro-dock)
+[![npm downloads](https://img.shields.io/npm/dm/dsh-plugin-pomodoro-dock.svg)](https://www.npmjs.com/package/dsh-plugin-pomodoro-dock)
+[![License: MIT](https://img.shields.io/github/license/nvkwo3314200/dsh-plugin-pomodoro-dock.svg)](https://github.com/nvkwo3314200/dsh-plugin-pomodoro-dock/blob/main/LICENSE)
+
 番茄钟（Pomodoro）—— [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) 的 Client 插件：把专注 / 休息倒计时挂在对话输入框上方的 dock 里，不用切窗口或开外部计时器。
+
+- npm：https://www.npmjs.com/package/dsh-plugin-pomodoro-dock
+- GitHub：https://github.com/nvkwo3314200/dsh-plugin-pomodoro-dock
 
 ## 功能
 
