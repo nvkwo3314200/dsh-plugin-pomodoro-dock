@@ -6,13 +6,13 @@
   "type": "module",
   "license": "MIT",
   "author": "PeakPan",
-  "homepage": "https://github.com/nvkwo3314200/dsh-plugin-pomodoro#readme",
+  "homepage": "https://github.com/nvkwo3314200/dsh-plugin-pomodoro-dock#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nvkwo3314200/dsh-plugin-pomodoro.git"
+    "url": "git+https://github.com/nvkwo3314200/dsh-plugin-pomodoro-dock.git"
   },
   "bugs": {
-    "url": "https://github.com/nvkwo3314200/dsh-plugin-pomodoro/issues"
+    "url": "https://github.com/nvkwo3314200/dsh-plugin-pomodoro-dock/issues"
   },
   "engines": {
     "node": ">=18"
