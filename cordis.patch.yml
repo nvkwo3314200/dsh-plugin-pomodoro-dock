@@ -1,0 +1,6 @@
+# 番茄钟 bundle 的 profile 层：插入一个插件条目。
+# 条目 name 解析到本包；本包 package.json 同时声明 dsh.client，
+# Client 侧会把 ./client 导出挂成浏览器半。
+- insert:
+    - id: dsh-plugin-pomodoro
+      name: dsh-plugin-pomodoro
