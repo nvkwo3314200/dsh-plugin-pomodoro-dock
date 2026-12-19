@@ -29,11 +29,9 @@ function makeScope() {
     createGain() {
       return {
         gain: {
-          _v: 1,
-          get value() { return this._v },
-          set value(v) { this._v = v; log.push(['gain.value', v]) },
-          setValueAtTime() {},
-          exponentialRampToValueAtTime(v) { log.push(['gain.ramp', v]) },
+          setValueAtTime(v, t) { log.push(['gain.set', v, t]) },
+          linearRampToValueAtTime(v, t) { log.push(['gain.lin', v, t]) },
+          exponentialRampToValueAtTime(v, t) { log.push(['gain.exp', v, t]) },
         },
         connect() {},
       }
@@ -42,7 +40,7 @@ function makeScope() {
   return { scope: { AudioContext: FakeCtx }, log }
 }
 
-test('audio: 叮咚两声钟声，先高后低，总长约 2 秒', () => {
+test('audio: 1.85 秒「当——」钟声，含 10 个分音', () => {
   const { scope, log } = makeScope()
   const chime = createChime(scope)
   assert.equal(chime.unlock(), true)
@@ -50,23 +48,23 @@ test('audio: 叮咚两声钟声，先高后低，总长约 2 秒', () => {
   const starts = log.filter(x => x[0] === 'osc.start').map(x => x[1])
   const stops = log.filter(x => x[0] === 'osc.stop').map(x => x[1])
   const freqs = log.filter(x => x[0] === 'osc.freq').map(x => x[1])
-  // 2 个音，每个由基频 + 2 次 + 3 次泛音组成 = 6 个振荡器
-  assert.equal(starts.length, 6)
+  assert.equal(starts.length, 10)
   const span = Math.max(...stops) - Math.min(...starts)
-  assert.ok(span >= 1.9 && span <= 2.1, `提示音总长应约 2 秒，实际 ${span}`)
-  // 基频先 1318.51 Hz（叮），后 1046.5 Hz（咚）
-  const bases = freqs.filter(f => f === 1318.51 || f === 1046.5)
-  assert.deepEqual(bases, [1318.51, 1046.5])
+  assert.ok(span >= 1.8 && span <= 1.95, `提示音总长应约 1.85 秒，实际 ${span}`)
+  for (const f of [77.6, 163.9, 219.5, 292.9, 329.2, 391.6, 440.2, 497.4, 586.4, 660.5]) {
+    assert.ok(freqs.includes(f), `分音应包含 ${f} Hz`)
+  }
 })
 
-test('audio: 音量峰值高于原来的 0.2', () => {
+test('audio: 音量峰值高于原来的 0.2，末尾渐隐', () => {
   const { scope, log } = makeScope()
   const chime = createChime(scope)
   chime.unlock()
   assert.equal(chime.play(), true)
-  const peaks = log.filter(x => x[0] === 'gain.ramp' && x[1] > 0.2).map(x => x[1])
-  assert.equal(peaks.length, 2, '应有两个音的包络峰值')
-  assert.ok(peaks.every(v => v > 0.2 && v <= 1), '包络峰值应在 (0.2, 1] 内')
+  const peaks = log.filter(x => (x[0] === 'gain.exp' || x[0] === 'gain.lin') && x[1] > 0.2)
+  assert.ok(peaks.length > 0, '应有高于 0.2 的包络峰值')
+  assert.ok(peaks.every(x => x[1] <= 1), '峰值不应超过 1')
+  assert.ok(log.some(x => x[0] === 'gain.lin' && x[1] === 0), '应有一条渐隐到 0 的自动化')
 })
 
 test('audio: 没有 AudioContext 时静默降级，play 返回 false', () => {

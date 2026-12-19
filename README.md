@@ -14,7 +14,7 @@
 - 专注 / 短休息 / 长休息倒计时，阶段自动切换
 - 开始、暂停、继续、重置
 - 第 N 个番茄后进长休息（可关）
-- 阶段结束页面内提醒 + **2 秒系统提示音**（可关）
+- 阶段结束页面内提醒 + **1.85 秒「当——」钟声提示音**（可关）
 - 状态一目了然：当前阶段、剩余时间、已完成轮次
 
 ## 已知限制
@@ -66,13 +66,13 @@ npm install dsh-plugin-pomodoro-dock
 | `longBreakEnabled` | 是否启用长休息 | `true` | 布尔 |
 | `soundEnabled` | 是否播放提示音 | `true` | 布尔 |
 
-提示音为固定的 2 秒两声「叮咚」钟声（WebAudio 本地合成），不开自定义。
+提示音为固定的 1.85 秒单次「当——」钟声（WebAudio 加法合成，10 个分音），不开自定义。
 
 ## 开发
 
 ```bash
 npm ci        # 安装开发依赖（esbuild）
-npm test      # 运行 36 个单元测试（Node 内置 test runner）
+npm test      # 运行 40 个单元测试（Node 内置 test runner）
 npm run build # 重新构建 lib/client.js（esbuild → closure-factory 外壳）
 ```
 
@@ -85,7 +85,7 @@ npm run build # 重新构建 lib/client.js（esbuild → closure-factory 外壳�
 ├── src/
 │   ├── core/            纯函数：状态机、配置校验、时间格式化
 │   └── client/          React 组件、计时引擎、提示音、文案、入口
-├── test/                6 个测试文件，36 个用例
+├── test/                6 个测试文件，40 个用例
 ├── lib/                 构建产物（已提交，克隆即可用）
 ├── scripts/build.mjs    构建脚本（esbuild 外壳）
 └── docs/                需求规格说明书、测试用例与报告
@@ -102,7 +102,7 @@ npm run build # 重新构建 lib/client.js（esbuild → closure-factory 外壳�
 - **不联网**：没有 `fetch` / `XMLHttpRequest` / `WebSocket` 调用，也不加载任何外部脚本、图片或字体
 - **不存储**：不使用 `localStorage` / `sessionStorage` / `indexedDB`，不写 Cookie
 - **无动态执行**：不使用 `eval` / `new Function` / `dangerouslySetInnerHTML`
-- **提示音**：2 秒「叮咚」系统提示音由 WebAudio 本地合成，不下载音频文件、不读本地文件、不联网
+- **提示音**：1.85 秒「当——」钟声由 WebAudio 本地加法合成，不下载音频文件、不读本地文件、不联网
 - **安装期无脚本**：没有 `preinstall` / `install` / `postinstall` / `prepare`；`prepublishOnly` 只在维护者发布时运行
 - **零运行时依赖**：`peerDependencies` 仅要求宿主提供 `react`、`@deepseek-ai/cordis`、`@deepseek-ai/dsh-client-ui-primitives`；`esbuild` 仅为开发依赖
 - **依赖说明**：`npm audit` 可能报告经由 `@deepseek-ai/dsh-client-ui-primitives` 传递的 `katex` 低危告警（GHSA-238p-pmpm-9mq7）。该告警来自宿主提供的组件库（本插件只用其中的 `Toast`，不涉及 katex 渲染），且不随本包分发；待宿主/上游升级即可
