@@ -1,7 +1,14 @@
 {
   "name": "dsh-plugin-pomodoro-dock",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "番茄钟：输入框上方 dock 的专注/休息倒计时（DSH Client 插件）",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "pomodoro",
+    "deepseek-harness",
+    "timer"
+  ],
   "type": "module",
   "license": "MIT",
   "author": "PeakPan",
@@ -33,9 +40,9 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "*",
-    "@deepseek-ai/dsh-client-ui-primitives": "*",
-    "react": "*"
+    "@deepseek-ai/cordis": ">=4.1.0",
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.0.1-rc.1",
+    "react": ">=18"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -47,7 +54,8 @@
     "src",
     "scripts",
     "docs",
-    "cordis.patch.yml"
+    "cordis.patch.yml",
+    "CHANGELOG.md"
   ],
   "devDependencies": {
     "esbuild": "^0.28.2"

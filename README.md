@@ -26,7 +26,7 @@
 
 本插件是 DSH profile bundle（`package.json` + `cordis.patch.yml` + `src/` + 构建好的 `lib/`）。
 
-**方式一：npm（发布后）**
+**方式一：npm**
 
 ```bash
 npm install dsh-plugin-pomodoro-dock
@@ -87,6 +87,16 @@ npm run build # 重新构建 lib/client.js（esbuild → closure-factory 外壳�
 - **入口**：`src/client/index.js` 的 `apply(ctx)` 把组件注册到官方插槽 `conversation.input.dock`
 - **计时**：状态机以 `endAt` 时间戳派生剩余时间，`ctx.interval` 每 250ms tick，`ctx.effect` 负责卸载时清理
 - **构建**：`lib/client.js` 需以 closure-factory 形式注册到 `window.__ModuleLoader__.load({ id, factory })`，依赖（react、cordis、ui-primitives 等）由 shell 模块表提供，不打进产物 —— 详见 `scripts/build.mjs`
+
+## 安全说明
+
+- **不联网**：没有 `fetch` / `XMLHttpRequest` / `WebSocket` 调用，也不加载任何外部脚本、图片或字体
+- **不存储**：不使用 `localStorage` / `sessionStorage` / `indexedDB`，不写 Cookie
+- **无动态执行**：不使用 `eval` / `new Function` / `dangerouslySetInnerHTML`
+- **提示音**：由 WebAudio 本地合成，不下载音频文件
+- **安装期无脚本**：没有 `preinstall` / `install` / `postinstall` / `prepare`；`prepublishOnly` 只在维护者发布时运行
+- **零运行时依赖**：`peerDependencies` 仅要求宿主提供 `react`、`@deepseek-ai/cordis`、`@deepseek-ai/dsh-client-ui-primitives`；`esbuild` 仅为开发依赖
+- **依赖说明**：`npm audit` 可能报告经由 `@deepseek-ai/dsh-client-ui-primitives` 传递的 `katex` 低危告警（GHSA-238p-pmpm-9mq7）。该告警来自宿主提供的组件库（本插件只用其中的 `Toast`，不涉及 katex 渲染），且不随本包分发；待宿主/上游升级即可
 
 ## 许可
 
