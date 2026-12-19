@@ -2,7 +2,6 @@
   "name": "dsh-plugin-pomodoro-dock",
   "version": "0.1.0",
   "description": "番茄钟：输入框上方 dock 的专注/休息倒计时（DSH Client 插件）",
-  "private": true,
   "type": "module",
   "license": "MIT",
   "author": "PeakPan",
