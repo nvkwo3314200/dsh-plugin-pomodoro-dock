@@ -83,18 +83,28 @@ function primaryLabel(view) {
   return t('resume')
 }
 
+const SETTINGS_RANGES = Object.freeze({
+  focusMin: [1, 120],
+  breakMin: [1, 60],
+  longBreakMin: [5, 60],
+  rounds: [0, 99],
+})
+
 function SettingsPanel({ draft, setDraft, errors, saved, onSave, onClose }) {
-  const field = (key, labelKey) => h('label', {
-    style: { display: 'inline-flex', alignItems: 'center', gap: '4px' },
-  }, t(labelKey), h('input', {
-    type: 'number',
-    min: 1,
-    max: 120,
-    step: 1,
-    style: inputStyle,
-    value: draft[key],
-    onChange: event => setDraft({ ...draft, [key]: event.target.value }),
-  }))
+  const field = (key, labelKey) => {
+    const [min, max] = SETTINGS_RANGES[key] ?? [1, 120]
+    return h('label', {
+      style: { display: 'inline-flex', alignItems: 'center', gap: '4px' },
+    }, t(labelKey), h('input', {
+      type: 'number',
+      min,
+      max,
+      step: 1,
+      style: inputStyle,
+      value: draft[key],
+      onChange: event => setDraft({ ...draft, [key]: event.target.value }),
+    }))
+  }
 
   return h('div', {
     style: {
@@ -109,6 +119,7 @@ function SettingsPanel({ draft, setDraft, errors, saved, onSave, onClose }) {
   field('focusMin', 'focusMin'),
   field('breakMin', 'breakMin'),
   field('longBreakMin', 'longBreakMin'),
+  field('rounds', 'rounds'),
   h('label', { style: { display: 'inline-flex', alignItems: 'center', gap: '4px' } },
     h('input', {
       type: 'checkbox',
@@ -154,6 +165,7 @@ export function createDock(engine) {
         breakMin: Number(draft.breakMin),
         longBreakMin: Number(draft.longBreakMin),
         longBreakEnabled: draft.longBreakEnabled,
+        rounds: Number(draft.rounds),
       })
       setErrors(result)
       setSaved(result.length === 0)
@@ -171,7 +183,7 @@ export function createDock(engine) {
       }, view.timeText),
       h(ProgressBar, { progress: view.progress, color }),
       h('span', { style: { whiteSpace: 'nowrap', opacity: 0.7 } },
-        `${t('rounds')} ${view.completedRounds} ${t('roundUnit')}`),
+        `${t('completed')} ${view.completedRounds}${view.config.rounds > 0 ? ` / ${view.config.rounds}` : ''} ${t('roundUnit')}`),
       h('button', {
         type: 'button',
         style: { ...buttonStyle, borderColor: color, color },

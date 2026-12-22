@@ -7,14 +7,16 @@ export const DEFAULT_CONFIG = Object.freeze({
   longBreakEvery: 4,
   longBreakEnabled: true,
   soundEnabled: true,
+  rounds: 0,
 })
 
-/** 各数值项允许的闭区间（分钟，整数）。 */
+/** 各数值项允许的闭区间（时长项为分钟，rounds 为轮次，均为整数）。 */
 const NUMERIC_RANGES = Object.freeze({
   focusMin: [1, 120],
   breakMin: [1, 60],
   longBreakMin: [5, 60],
   longBreakEvery: [2, 12],
+  rounds: [0, 99],
 })
 
 const BOOLEAN_KEYS = Object.freeze(['longBreakEnabled', 'soundEnabled'])

@@ -11,10 +11,12 @@ test('config: 正常补丁合入，未给字段保持原值', () => {
 })
 
 test('config: 边界值 1/120、5/60 接受', () => {
-  const low = validateConfigPatch({ focusMin: 1, breakMin: 1, longBreakMin: 5, longBreakEvery: 2 })
+  const low = validateConfigPatch({ focusMin: 1, breakMin: 1, longBreakMin: 5, longBreakEvery: 2, rounds: 0 })
   assert.equal(low.ok, true)
-  const high = validateConfigPatch({ focusMin: 120, breakMin: 60, longBreakMin: 60, longBreakEvery: 12 })
+  assert.equal(low.config.rounds, 0)
+  const high = validateConfigPatch({ focusMin: 120, breakMin: 60, longBreakMin: 60, longBreakEvery: 12, rounds: 99 })
   assert.equal(high.ok, true)
+  assert.equal(high.config.rounds, 99)
 })
 
 test('config: 非法值拒绝且不污染基础配置', () => {
@@ -27,6 +29,9 @@ test('config: 非法值拒绝且不污染基础配置', () => {
     { breakMin: 61 },
     { longBreakMin: 4 },
     { longBreakEvery: 1 },
+    { rounds: -1 },
+    { rounds: 100 },
+    { rounds: 1.5 },
     { soundEnabled: 'yes' },
     { unknownKey: 1 },
   ]) {
@@ -49,4 +54,5 @@ test('config: 非法项返回结构化错误，供 client 走 locale 渲染（TC
   assert.deepEqual(validateConfigPatch({ soundEnabled: 'yes' }).errors, [{ type: 'boolean', key: 'soundEnabled' }])
   assert.deepEqual(validateConfigPatch({ unknownKey: 1 }).errors, [{ type: 'unknown', key: 'unknownKey' }])
   assert.deepEqual(validateConfigPatch(null).errors, [{ type: 'notObject' }])
+  assert.deepEqual(validateConfigPatch({ rounds: 100 }).errors, [{ type: 'range', key: 'rounds', min: 0, max: 99 }])
 })

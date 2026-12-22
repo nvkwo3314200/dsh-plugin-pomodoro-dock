@@ -40,6 +40,8 @@ export function createEngine({ now, chime, log = () => {} }) {
     let text
     if (enteringBreak) {
       text = breakKind === 'long' ? t('longBreakStart') : t('focusDone')
+    } else if (state.phase === PHASE.IDLE && state.config.rounds > 0 && state.completedRounds >= state.config.rounds) {
+      text = t('allRoundsDone')
     } else {
       text = breakKind === 'long' ? t('longBreakDone') : t('breakDone')
     }

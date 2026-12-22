@@ -57,6 +57,8 @@ export function shouldConfirmReset(state, now) {
 export function start(state, now) {
   if (state.phase !== PHASE.IDLE) return state
   const duration = focusMs(state.config)
+  const total = state.config.rounds
+  const completedRounds = total > 0 && state.completedRounds >= total ? 0 : state.completedRounds
   return Object.freeze({
     ...state,
     phase: PHASE.FOCUS,
@@ -64,6 +66,7 @@ export function start(state, now) {
     durationMs: duration,
     remainingMs: null,
     breakKind: null,
+    completedRounds,
   })
 }
 
@@ -108,12 +111,16 @@ export function applyConfig(state, patch) {
   if (!result.ok) return { state, ok: false, errors: result.errors }
   const config = result.config
   const idle = state.phase === PHASE.IDLE
+  const changedKeys = Object.keys(config).filter(key => config[key] !== state.config[key])
+  // 修改设置（提示音快捷开关除外）后已完成轮次清零；只改声音开关不清零。
+  const resetRounds = changedKeys.some(key => key !== 'soundEnabled')
   return {
     ok: true,
     errors: [],
     state: Object.freeze({
       ...state,
       config,
+      completedRounds: resetRounds ? 0 : state.completedRounds,
       durationMs: idle ? focusMs(config) : state.durationMs,
     }),
   }
@@ -146,14 +153,30 @@ export function tick(state, now) {
       completed.push(PHASE.FOCUS)
       continue
     }
-    next = Object.freeze({
-      ...next,
-      phase: PHASE.IDLE,
-      breakKind: null,
-      endAt: null,
-      remainingMs: null,
-      durationMs: focusMs(next.config),
-    })
+    const breakEnd = next.endAt
+    const total = next.config.rounds
+    const hasMore = total === 0 || next.completedRounds < total
+    if (hasMore) {
+      // 自动连续运行：休息结束直接进入下一轮专注，锚点继续沿用原结束时间。
+      const focusDuration = focusMs(next.config)
+      next = Object.freeze({
+        ...next,
+        phase: PHASE.FOCUS,
+        breakKind: null,
+        endAt: breakEnd + focusDuration,
+        remainingMs: null,
+        durationMs: focusDuration,
+      })
+    } else {
+      next = Object.freeze({
+        ...next,
+        phase: PHASE.IDLE,
+        breakKind: null,
+        endAt: null,
+        remainingMs: null,
+        durationMs: focusMs(next.config),
+      })
+    }
     completed.push(PHASE.BREAK)
   }
   return { state: next, completed }

@@ -14,8 +14,9 @@
 - 专注 / 短休息 / 长休息倒计时，阶段自动切换
 - 开始、暂停、继续、重置
 - 第 N 个番茄后进长休息（可关）
+- 设置「轮次」：按 专注→休息 自动连续运行 N 轮后停止；轮次 0 = 不限，一直循环；修改设置会把已完成轮次清零
 - 阶段结束页面内提醒 + **1.85 秒「当——」钟声提示音**（可关）
-- 状态一目了然：当前阶段、剩余时间、已完成轮次
+- 状态一目了然：当前阶段、剩余时间、已完成轮次 / 总轮次
 
 ## 已知限制
 
@@ -63,6 +64,7 @@ npm install dsh-plugin-pomodoro-dock
 | `breakMin` | 短休息时长（分钟） | 5 | 1–60 |
 | `longBreakMin` | 长休息时长（分钟） | 15 | 5–60 |
 | `longBreakEvery` | 每几个番茄后进长休息 | 4 | 2–12 |
+| `rounds` | 总轮次（0 = 不限，一直循环） | 0 | 0–99 |
 | `longBreakEnabled` | 是否启用长休息 | `true` | 布尔 |
 | `soundEnabled` | 是否播放提示音 | `true` | 布尔 |
 
@@ -72,7 +74,7 @@ npm install dsh-plugin-pomodoro-dock
 
 ```bash
 npm ci        # 安装开发依赖（esbuild）
-npm test      # 运行 40 个单元测试（Node 内置 test runner）
+npm test      # 运行 45 个单元测试（Node 内置 test runner）
 npm run build # 重新构建 lib/client.js（esbuild → closure-factory 外壳）
 ```
 
@@ -85,7 +87,7 @@ npm run build # 重新构建 lib/client.js（esbuild → closure-factory 外壳�
 ├── src/
 │   ├── core/            纯函数：状态机、配置校验、时间格式化
 │   └── client/          React 组件、计时引擎、提示音、文案、入口
-├── test/                6 个测试文件，40 个用例
+├── test/                7 个测试文件，45 个用例
 ├── lib/                 构建产物（已提交，克隆即可用）
 ├── scripts/build.mjs    构建脚本（esbuild 外壳）
 └── docs/                需求规格说明书、测试用例与报告

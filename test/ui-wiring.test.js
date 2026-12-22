@@ -20,3 +20,11 @@ test('ui: 「刷新会重置计时」只在设置面板里显示（TC-33）', ()
   assert.match(panelBody, /t\('refreshNote'\)/, '设置面板应渲染刷新提示')
   assert.doesNotMatch(dockBody, /refreshNote/, 'dock 常驻区不应再渲染刷新提示')
 })
+
+test('ui: 设置面板有「轮次」项，dock 显示已完成/总轮次', () => {
+  assert.match(LOCALE, /rounds:\s*'轮次'/)
+  assert.match(LOCALE, /completed:\s*'已完成'/)
+  assert.match(UI, /field\('rounds',\s*'rounds'\)/)
+  assert.match(UI, /view\.config\.rounds > 0/)
+  assert.match(UI, /rounds:\s*Number\(draft\.rounds\)/)
+})
